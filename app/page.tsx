@@ -44,7 +44,7 @@ export default async function Home() {
               <h2>Nuestra Historia</h2>
               <p>Comenzamos con un pequeño sueño: asegurar que cada animal tenga el amor y cuidado que merece. Hoy,
                   gracias a personas como tú, hemos rescatado a cientos de amigos peludos.</p>
-              <Link href="/historias" className="btn-primary">Leer Más</Link>
+              <Link href="/blog" className="btn-primary">Conocer Nuestro Blog</Link>
           </div>
       </section>
 

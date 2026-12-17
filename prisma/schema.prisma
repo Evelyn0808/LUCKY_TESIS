@@ -13,10 +13,14 @@ model User {
   email        String                @unique
   password     String
   name         String
+  phone        String?
+  avatar       String?
   role         Role                  @default(USUARIO)
   createdAt    DateTime              @default(now())
   updatedAt    DateTime              @updatedAt
   applications AdoptionApplication[]
+  sponsorships Sponsorship[]
+  visitedPets  VisitedPet[]
 }
 
 model Animal {
@@ -24,26 +28,81 @@ model Animal {
   name         String
   species      String
   breed        String?
+  age          String?
+  sex          String?               @default("Macho")
+  size         String?               @default("Mediano")
   description  String?
   imageUrl     String?
+  galleryUrls  String[]              @default([])
+  status       AnimalStatus          @default(DISPONIBLE)
+  isVaccinated Boolean               @default(true)
+  isSterilized Boolean               @default(true)
   createdAt    DateTime              @default(now())
   updatedAt    DateTime              @updatedAt
-  age          String?
-  status       AnimalStatus          @default(DISPONIBLE)
-  galleryUrls  String[]              @default([])
   applications AdoptionApplication[]
+  sponsorships Sponsorship[]
+  visitedBy    VisitedPet[]
 }
 
 model AdoptionApplication {
-  id        String         @id @default(uuid())
+  id           String         @id @default(uuid())
+  userId       String
+  animalId     String
+  status       AdoptionStatus @default(PENDING)
+  notes        String?
+  housingType  String?
+  hasYard      Boolean        @default(false)
+  hasOtherPets Boolean        @default(false)
+  familyAgrees Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  animal       Animal         @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VisitedPet {
+  id        String   @id @default(uuid())
   userId    String
   animalId  String
-  status    AdoptionStatus @default(PENDING)
-  notes     String?
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
-  animal    Animal         @relation(fields: [animalId], references: [id])
-  user      User           @relation(fields: [userId], references: [id])
+  visitedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animal    Animal   @relation(fields: [animalId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, animalId])
+}
+
+model Sponsorship {
+  id            String   @id @default(uuid())
+  userId        String?
+  animalId      String
+  sponsorName   String
+  sponsorEmail  String
+  monthlyAmount Decimal  @default(25.00) @db.Decimal(10, 2)
+  status        String   @default("ACTIVO")
+  startDate     DateTime @default(now())
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  animal        Animal   @relation(fields: [animalId], references: [id], onDelete: Cascade)
+}
+
+model Donation {
+  id             String   @id @default(uuid())
+  donorName      String
+  donorEmail     String
+  amount         Decimal  @db.Decimal(10, 2)
+  paymentMethod  String
+  transactionRef String?
+  status         String   @default("COMPLETADO")
+  createdAt      DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
 }
 
 model ShelterConfiguration {
@@ -52,6 +111,16 @@ model ShelterConfiguration {
   email     String
   phone     String
   updatedAt DateTime @updatedAt
+}
+
+model VerificationCode {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
 }
 
 enum Role {

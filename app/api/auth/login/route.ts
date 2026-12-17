@@ -28,13 +28,13 @@ export async function POST(request: Request) {
     }
 
     // Generar JWT
-    const token = await new SignJWT({ userId: user.id, role: user.role })
+    const token = await new SignJWT({ userId: user.id, role: user.role, name: user.name, email: user.email })
       .setProtectedHeader({ alg: 'HS256' })
       .setIssuedAt()
       .setExpirationTime('24h')
       .sign(SECRET);
 
-    const response = NextResponse.json({ message: 'Login exitoso', role: user.role }, { status: 200 });
+    const response = NextResponse.json({ message: 'Login exitoso', role: user.role, user: { id: user.id, name: user.name, email: user.email } }, { status: 200 });
     
     // Setear Cookie segura
     response.cookies.set('token', token, {

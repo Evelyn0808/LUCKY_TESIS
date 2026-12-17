@@ -28,9 +28,14 @@ export async function POST(request: Request) {
         species: data.species,
         breed: data.breed || null,
         age: data.age || null,
-        imageUrl: data.imageUrl || null,
+        sex: data.sex || 'Macho',
+        size: data.size || 'Mediano',
+        status: data.status || 'DISPONIBLE',
         description: data.description || null,
-        galleryUrls: data.galleryUrls || [],
+        imageUrl: data.imageUrl || null,
+        galleryUrls: Array.isArray(data.galleryUrls) ? data.galleryUrls : [],
+        isVaccinated: data.isVaccinated !== undefined ? Boolean(data.isVaccinated) : true,
+        isSterilized: data.isSterilized !== undefined ? Boolean(data.isSterilized) : true,
       }
     });
 

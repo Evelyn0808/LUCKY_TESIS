@@ -1,6 +1,7 @@
 import './globals.css';
 import { ReactNode } from 'react';
 import BackgroundComponent from '../components/ui/background-components';
+import ChatBot from '../components/ChatBot';
 
 export const metadata = {
   title: 'Fundación Lucky - Bienestar Animal',
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <BackgroundComponent>
           {children}
         </BackgroundComponent>
+        <ChatBot />
       </body>
     </html>
   );

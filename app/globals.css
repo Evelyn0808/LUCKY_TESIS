@@ -3750,3 +3750,509 @@ h1, h2, h3 {
     opacity: 1;
     border: 2px solid #ea580c;
 }
+
+/* Navbar Interactive Polish */
+.nav-link-item {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1f2937;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.nav-link-item:hover {
+    color: #ea580c !important;
+    background: rgba(234, 88, 12, 0.08);
+}
+
+.nav-user-pill:hover {
+    border-color: #f97316 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.18) !important;
+}
+
+.nav-admin-badge:hover {
+    background: rgba(234, 88, 12, 0.2) !important;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   LUCKYBOT ASSISTANT - STYLES (PREMIUM DESIGN)
+   ========================================= */
+
+.lucky-chatbot-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+    font-family: 'Outfit', sans-serif;
+}
+
+.lucky-bot-launcher-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.lucky-bot-tooltip {
+    background: #ffffff;
+    color: #1f2937;
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    animation: luckyPulse 3s infinite ease-in-out;
+    white-space: nowrap;
+}
+
+.lucky-bot-tooltip strong {
+    color: var(--primary-orange, #f97316);
+}
+
+.lucky-bot-tooltip-close {
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 50%;
+    transition: color 0.2s;
+}
+
+.lucky-bot-tooltip-close:hover {
+    color: #1f2937;
+}
+
+.lucky-bot-btn-float {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.lucky-bot-btn-float:hover {
+    transform: scale(1.08) rotate(-4deg);
+    box-shadow: 0 12px 30px rgba(249, 115, 22, 0.5);
+}
+
+.lucky-bot-btn-icon {
+    font-size: 28px;
+    user-select: none;
+}
+
+.lucky-bot-badge-online {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 13px;
+    height: 13px;
+    background-color: #22c55e;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}
+
+/* Chat Card */
+.lucky-bot-card {
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 560px;
+    max-height: calc(100vh - 100px);
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: luckySlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes luckySlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes luckyPulse {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Header */
+.lucky-bot-header {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+}
+
+.lucky-bot-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lucky-bot-avatar {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    position: relative;
+}
+
+.lucky-bot-status-dot {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 2px solid #ea580c;
+}
+
+.lucky-bot-title-group h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff !important;
+    line-height: 1.2;
+}
+
+.lucky-bot-title-group p {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.lucky-bot-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lucky-bot-icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #ffffff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.lucky-bot-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+}
+
+/* Messages */
+.lucky-bot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fafaf9;
+}
+
+.lucky-msg-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.lucky-msg-row.user-row {
+    justify-content: flex-end;
+}
+
+.lucky-msg-row.bot-row {
+    justify-content: flex-start;
+}
+
+.lucky-msg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ffedd5;
+    color: #ea580c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.lucky-msg-content-wrapper {
+    max-width: 84%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lucky-msg-row.user-row .lucky-msg-content-wrapper {
+    align-items: flex-end;
+}
+
+.lucky-msg-bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.lucky-msg-bubble.bot-bubble {
+    background: #ffffff;
+    color: #1f2937;
+    border-top-left-radius: 4px;
+    border: 1px solid #f3f4f6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lucky-msg-bubble.user-bubble {
+    background: #f97316;
+    color: #ffffff;
+    border-top-right-radius: 4px;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.25);
+}
+
+.lucky-msg-bubble.user-bubble strong {
+    color: #ffffff;
+}
+
+/* Links inside message */
+.lucky-msg-link-box {
+    margin-top: 10px;
+}
+
+.lucky-msg-btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffedd5;
+    color: #c2410c;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: 1px solid #fdba74;
+}
+
+.lucky-msg-btn-link:hover {
+    background: #fed7aa;
+    transform: translateX(2px);
+    color: #9a3412;
+}
+
+/* Option pills */
+.lucky-msg-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.lucky-option-pill {
+    background: #ffffff;
+    border: 1.5px solid #fed7aa;
+    color: #c2410c;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+}
+
+.lucky-option-pill:hover {
+    background: #fff7ed;
+    border-color: #f97316;
+    color: #ea580c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.12);
+}
+
+/* Typing indicator */
+.lucky-typing-bubble {
+    background: #ffffff;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #f3f4f6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lucky-typing-bubble span {
+    width: 6px;
+    height: 6px;
+    background: #f97316;
+    border-radius: 50%;
+    animation: luckyTyping 1.2s infinite ease-in-out;
+}
+
+.lucky-typing-bubble span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.lucky-typing-bubble span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes luckyTyping {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* Footer / Input */
+.lucky-bot-footer {
+    padding: 12px 14px;
+    background: #ffffff;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lucky-bot-input {
+    flex: 1;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lucky-bot-input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.lucky-bot-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f97316;
+    color: #ffffff;
+    border: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    flex-shrink: 0;
+}
+
+.lucky-bot-send-btn:hover:not(:disabled) {
+    background: #ea580c;
+    transform: scale(1.05);
+}
+
+.lucky-bot-send-btn:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.lucky-bot-badge-footer {
+    background: #f9fafb;
+    padding: 6px 10px;
+    text-align: center;
+    font-size: 10px;
+    color: #9ca3af;
+    border-top: 1px solid #f3f4f6;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .lucky-chatbot-container {
+        bottom: 16px;
+        right: 16px;
+    }
+    .lucky-bot-card {
+        width: calc(100vw - 32px);
+        height: calc(100vh - 80px);
+        bottom: 0;
+        right: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
